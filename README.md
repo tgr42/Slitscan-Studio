@@ -6,7 +6,7 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 
 **Try it:** https://tgr42.github.io/Slitscan-Studio/
 
-<br><img src="screenshots/main-dark.png" alt="Slit Scan Studio in dark mode" width="600" hspace="20">
+<p align="center"><img src="screenshots/main-dark.png" alt="Slit Scan Studio in dark mode" width="600" hspace="20"></p>
 
 
 ## What it does
@@ -17,17 +17,18 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 - **Batch.** Make many prints from one video in one go and download them as a zip.
 - **Webcam mode.** Scan live from a camera, including a Sweep mode.
 
-<img src="screenshots/webcam-horizontal-51-gallery.png" alt="Slit Scan Studio webcam mode" width="350" hspace="20"><img src="screenshots/webcam-scanning.png" alt="Slit Scan Studio webcam mode" width="350" hspace="5">
+<p align="center"><img src="screenshots/webcam-horizontal-51-gallery.png" alt="Slit Scan Studio webcam mode" width="350" hspace=""> <img src="screenshots/webcam-scanning.png" alt="Slit Scan Studio webcam mode" width="350" hspace="5"></p>
 
 - **Credit line.** Optionally burn a credit or title into saved prints, with your choice of corner and colour. You can pick the colour from the print itself.
 - **File properties.** Saved JPEG files carry the source video name, the source time range, the slit settings, the program name, and your Author and Copyright, so they show on the Details tab in Windows.
 
-<img src="screenshots/saving-and-credit.png" alt="Slit Scan Studio saving and credit" width="30%" hspace="20"><br>
+<p align="center"><img src="screenshots/saving-and-credit.png" alt="Slit Scan Studio saving and credit" width="30%" hspace="20"></p><br>
 
 - **Remembers things.** Your settings, and the last video with its start, end and length, are kept between visits.
 - **Gallery.** Keep your prints in a gallery with flip and rotate buttons, a Compare view and a full-size print viewer.
+- **Keyboard shortcuts.**
 - **Themes.** Light and dark, with a choice of colours.
-<img src="screenshots/theme-picker.png" alt="Slit Scan Studio theme picker" width="600" hspace="20">
+<p align="center"><img src="screenshots/theme-picker.png" alt="Slit Scan Studio theme picker" width="600"></p>  
 
 ## How to use it
 
@@ -44,8 +45,8 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 - Higher frame rates (120 or 240 fps) give smoother, more detailed prints.
 - Large videos are processed in your browser, so a computer with more memory handles long, wide prints better.
 
-</br>
-<img src="screenshots/example-print.png" alt="Slitscan of ex-military Land Rover" width="600" hspace="20">
+
+<p align="center"><img src="screenshots/example-print.png" alt="Slitscan of ex-military Land Rover" width="700"></p>
 
 
 ## Privacy
