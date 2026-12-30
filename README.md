@@ -1,0 +1,46 @@
+# Slit Scan Studio
+
+Make slit-scan images and videos from video files or a webcam, right in your browser.
+
+It is a single HTML file. There is nothing to install, nothing is uploaded, and it works offline. Your videos stay on your computer.
+
+**Try it:** https://tgr42.github.io/Slitscan-Studio/
+
+## What it does
+
+- **Slit-scan prints.** Take a thin slit from every frame of a video and stack the slits into one image. Choose horizontal or vertical slits, the slit position and width, the start and end points, and the image length.
+- **Smooth motion.** Optional smoothing between frames, with a Standard method and an Edge-safe method.
+- **Twist videos.** Turn a clip into a slit-scan video.
+- **Batch.** Make many prints from one video in one go and download them as a zip.
+- **Webcam mode.** Scan live from a camera, including a Sweep mode.
+- **Gallery.** Keep your prints in a gallery with flip and rotate buttons, a Compare view and a full-size print viewer.
+- **Credit line.** Optionally burn a credit or title into saved prints, with your choice of corner and colour. You can pick the colour from the print itself.
+- **File properties.** Saved JPEG files carry the source video name, the source time range, the slit settings, the program name, and your Author and Copyright, so they show on the Details tab in Windows.
+- **Remembers things.** Your settings, and the last video with its start, end and length, are kept between visits.
+- **Themes.** Light and dark, with a choice of colours.
+
+## How to use it
+
+1. Open `index.html` in a modern browser (Edge, Chrome or Firefox).
+2. Choose a video, or switch to the webcam.
+3. Pick the slit direction, position, start and end, and the image length.
+4. Press the button to make the print.
+5. Save it as JPEG or PNG.
+
+## Tips
+
+- Save as **JPEG** if you want the details (title, author, copyright and so on) to show in Windows file properties. Windows does not show these fields for PNG.
+- Footage with a steady camera and one moving subject, such as cars passing or an object on a turntable, gives the clearest results.
+- Higher frame rates (60 or 120 fps) give smoother, more detailed prints.
+- Large videos are processed in your browser, so a computer with more memory handles long, wide prints better.
+
+## Privacy
+
+Everything runs locally in your browser. No video, image or setting is sent anywhere. Settings and the last-used video are stored in your own browser only.
+
+## Notes
+
+- Fonts load from Google Fonts when you are online. Offline, the app falls back to a system font.
+- Settings are stored per web address, so a different address starts with fresh settings.
+
+© 2026 Tim Riches. All rights reserved.
