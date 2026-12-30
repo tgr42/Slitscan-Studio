@@ -48,6 +48,7 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 
 <p align="center"><img src="screenshots/example-print.png" alt="Slitscan of ex-military Land Rover" width="700" hspace=""></p>
 <p align="center"><img src="screenshots/P9201212_Findhorn-stones waves.png" alt="Waves and stones at Findhorn beach" width="340" hspace="5"> <img src="screenshots/P9201214_Findhorn-stones waves.png" alt="Waves and stones at Findhorn beach" width="340" hspace=""></p>
+<p align="center"><img src="screenshots/Woman-Findhorn-H14.png" alt="Woman waling on Findhorn beach" width="700" hspace=""></p>
 
 ## Privacy
 
