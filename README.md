@@ -6,6 +6,9 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 
 **Try it:** https://tgr42.github.io/Slitscan-Studio/
 
+<br><img src="screenshots/main-dark.png" alt="Slit Scan Studio in dark mode" width="600">
+
+
 ## What it does
 
 - **Slit-scan prints.** Take a thin slit from every frame of a video and stack the slits into one image. Choose horizontal or vertical slits, the slit position and width, the start and end points, and the image length.
@@ -13,11 +16,18 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 - **Twist videos.** Turn a clip into a slit-scan video.
 - **Batch.** Make many prints from one video in one go and download them as a zip.
 - **Webcam mode.** Scan live from a camera, including a Sweep mode.
-- **Gallery.** Keep your prints in a gallery with flip and rotate buttons, a Compare view and a full-size print viewer.
+
+<img src="screenshots/webcam-horizontal-51-gallery.png" alt="Slit Scan Studio webcam mode" width="350">  <img src="screenshots/webcam-scanning.png" alt="Slit Scan Studio webcam mode" width="350">
+
 - **Credit line.** Optionally burn a credit or title into saved prints, with your choice of corner and colour. You can pick the colour from the print itself.
 - **File properties.** Saved JPEG files carry the source video name, the source time range, the slit settings, the program name, and your Author and Copyright, so they show on the Details tab in Windows.
+
+<img src="screenshots/saving-and-credit.png" alt="Slit Scan Studio saving and credit" width="30%"><br>
+
 - **Remembers things.** Your settings, and the last video with its start, end and length, are kept between visits.
+- **Gallery.** Keep your prints in a gallery with flip and rotate buttons, a Compare view and a full-size print viewer.
 - **Themes.** Light and dark, with a choice of colours.
+<img src="screenshots/theme-picker.png" alt="Slit Scan Studio theme picker" width="600">
 
 ## How to use it
 
@@ -34,6 +44,10 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 - Higher frame rates (120 or 240 fps) give smoother, more detailed prints.
 - Large videos are processed in your browser, so a computer with more memory handles long, wide prints better.
 
+</br>
+<img src="screenshots/example-print.png" alt="Slitscan of ex-military Land Rover" width="600">
+
+
 ## Privacy
 
 Everything runs locally in your browser. No video, image or setting is sent anywhere. Settings and the last-used video are stored in your own browser only.
@@ -42,5 +56,5 @@ Everything runs locally in your browser. No video, image or setting is sent anyw
 
 - Fonts load from Google Fonts when you are online. Offline, the app falls back to a system font.
 - Settings are stored per web address, so a different address starts with fresh settings.
-
+<br>
 © 2026 Tim Riches. All rights reserved.
