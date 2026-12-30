@@ -31,7 +31,7 @@ It is a single HTML file. There is nothing to install, nothing is uploaded, and 
 
 - Save as **JPEG** if you want the details (title, author, copyright and so on) to show in Windows file properties. Windows does not show these fields for PNG.
 - Footage with a steady camera and one moving subject, such as cars passing or an object on a turntable, gives the clearest results.
-- Higher frame rates (60 or 120 fps) give smoother, more detailed prints.
+- Higher frame rates (120 or 240 fps) give smoother, more detailed prints.
 - Large videos are processed in your browser, so a computer with more memory handles long, wide prints better.
 
 ## Privacy
