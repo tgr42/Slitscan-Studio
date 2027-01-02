@@ -1956,7 +1956,7 @@ body.cam #goBox .btns .btn{padding:4px 12px;font-size:.88rem;border-radius:10px}
 #slit{position:absolute;background:var(--accent);box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 14px var(--accent);pointer-events:none}
 #slit.v{top:0;bottom:0;width:2px}
 #slit.h{left:0;right:0;height:2px}
-.empty{color:#9aa0c6;padding:46px 20px;text-align:center;max-width:36ch}
+.empty{color:#9aa0c6;padding:46px 20px;text-align:center;max-width:36ch}#oEmpty{padding-block:10px}#obox:not(:has(>#oEmpty[style*="none"])){min-height:0}
 #out{max-width:100%;max-height:520px;display:none}
 .prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;display:none}
 .prog i{display:block;height:100%;width:0;background:var(--accent)}
@@ -1984,7 +1984,7 @@ body.cam #pbox .tag{display:none}
 #pz[hidden]{display:none}
 .gal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .gal[hidden]{display:none}
-.galh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.galh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .galc{background:var(--bg);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .galc img{width:100%;height:auto;border-radius:8px;display:block}
@@ -1992,6 +1992,12 @@ body.cam #pbox .tag{display:none}
 .galr{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap}
 .galr .cap{flex:1 1 auto;min-width:0}
 .galr .gi{display:flex;gap:4px;margin-left:auto;align-items:center}
+#lenL{margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600}#lenL .row{align-items:center;min-height:24px;gap:6px}#lenL span.v{font-weight:400;color:var(--mute)}
+.lenx{display:flex;gap:4px}.lenx[hidden]{display:none}.lenx .btn{padding:1px 7px;font-size:.78rem;border-radius:8px;min-width:30px}
+#lenV{cursor:text;text-decoration:underline dotted;text-underline-offset:3px}#lenV[hidden]{display:none}
+#lenL input.lenn{box-sizing:content-box;width:4ch;flex:0 0 auto;appearance:textfield;-moz-appearance:textfield;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--accent);border-radius:6px;padding:1px 3px;text-align:center}
+.lenn::-webkit-inner-spin-button,.lenn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#dropv{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(10,12,24,.55);border:3px dashed var(--accent);pointer-events:none}#dropv[hidden]{display:none}#dropv div{background:var(--bg);color:var(--ink);font-size:1.2rem;font-weight:600;padding:16px 28px;border-radius:12px}
 .galr .gi .btn{padding:2px 7px;font-size:.85rem;line-height:1.3;min-width:28px;opacity:.8}
 .galr .gi .btn:hover,.galr .gi .btn:focus-visible{opacity:1}
 .galc{position:relative}
@@ -2198,6 +2204,7 @@ kbd{font:inherit;font-size:.8rem;padding:2px 7px;border:1px solid var(--line);bo
 .fstep .tm{margin-top:0;min-width:7ch}
 .fstep #rs{margin-right:8px}.fstep #re{margin-left:8px}.fstep #fb10,.fstep #fb1{margin-right:-4px}.fstep #fa1,.fstep #fa10{margin-left:-4px}
 .btn.fs{min-width:40px;min-height:32px;padding:0 8px;font-size:.9rem}
+.fstep{gap:4px}.fstep .tm{min-width:6.5ch}.fstep #rs{margin-right:4px;padding-inline:8px}.fstep #re{margin-left:4px;padding-inline:8px}.fstep .btn.fs{min-width:34px;padding:0 6px;margin-inline:0}
 .ow{display:flex;justify-content:center;max-width:100%}
 #ow{position:relative}
 #calbox{position:absolute;border:2px solid #ffd24a;background:rgba(255,210,74,.10);border-radius:3px;z-index:4;cursor:move;touch-action:none}
@@ -2256,7 +2263,7 @@ body.cam #out{cursor:pointer}
 @media (max-width:860px){.app{grid-template-columns:minmax(0,1fr);padding:14px}#left,#right{display:contents}#ctop{order:1}#pvw{order:2}#cbot{order:3}#pbtns{order:4}#obox{order:4}#orow{order:4}#calwrap{order:4}#mpv{order:var(--mo,7)}#mdim{order:var(--mo,7)}#snap{order:5}#cbatch{order:6}#ctwist{order:8}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (min-width:861px){
-  #left{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
+  #left{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-gutter:stable}#left.snug{overflow-y:hidden}
   #left>*{flex-shrink:0}
   #right{align-self:start}
   .app{grid-template-columns:minmax(0,1fr) 20px var(--rw,374px);column-gap:0}
@@ -2285,7 +2292,7 @@ body.cam #out{cursor:pointer}
 <body>
 <div class="app">
 <header>
-  <span id="ver" title="Version of this page">Version 2026.12.30-cn</span>
+  <span id="ver" title="Version of this page">Version 2026.12.30-di</span>
   <h1>Slit Scan Studio</h1>
   <p>Make slit-scan prints from video files or your webcam. Choose a slit, render a single print or a whole batch, and export images or an MP4.</p>
   <button id="themeBtn" class="btn sm" type="button" aria-expanded="false" aria-controls="thPanel" title="Colour theme" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.2" r="1"/><circle cx="14.5" cy="7.2" r="1"/></svg>Theme</button>
@@ -2352,8 +2359,8 @@ body.cam #out{cursor:pointer}
     <div class="btns" style="margin-top:16px"><button class="btn sm" id="rot" type="button" title="Rotate 90° clockwise (Shift: anticlockwise)">Rotate 0°</button><button class="btn sm" id="flh" type="button" aria-pressed="false">⇆ Flip</button><button class="btn sm" id="flv" type="button" aria-pressed="false">⇅ Flip</button></div>
   </div>
 
-  <label id="lenL"><span class="row"><span id="lenT">Image length</span><span class="v" id="lenV">800 px</span></span>
-    <input id="len" type="range" min="20" max="3000" step="20" value="800"></label>
+  <div id="lenL"><span class="row"><span id="lenT">Image length</span><span id="lenX" class="lenx" hidden><button class="btn" type="button" data-x="1">1×</button><button class="btn" type="button" data-x="2">2×</button><button class="btn" type="button" data-x="4">4×</button></span><span class="v" id="lenV">800 px</span></span>
+    <input id="len" type="range" min="100" max="3000" step="1" value="800" aria-labelledby="lenT"></div>
   <div id="fullL" hidden><label style="flex-direction:row;align-items:center;gap:8px"><input id="full" type="checkbox">Full resolution</label><div id="fullN" style="font-size:.8rem;color:var(--mute);margin-top:4px"></div></div>
 
   <label id="qualL">Render speed
@@ -2432,7 +2439,7 @@ body.cam #out{cursor:pointer}
   <div id="fstep" class="fstep" hidden><button class="btn sm" id="rs" type="button" title="Set start (S)">Set start</button><button class="btn fs" id="fb10" type="button" aria-label="Back 10 frames">−10</button><button class="btn fs" id="fb1" type="button" aria-label="Back one frame">◀</button><div id="tm" class="tm"></div><button class="btn fs" id="fa1" type="button" aria-label="Forward one frame">▶</button><button class="btn fs" id="fa10" type="button" aria-label="Forward 10 frames">+10</button><button class="btn sm" id="re" type="button" title="Set end (D)">Set end</button></div>
   <div id="rng" class="rng" hidden><span id="rt"></span></div>
   </div>
-  <div id="pbtns" class="pbtns" hidden><button id="rot2" class="btn sm" type="button" aria-label="Rotate print 90 degrees clockwise" title="Rotate print 90° clockwise (Shift: anticlockwise)">↻ 0°</button><button id="fh2" class="btn sm" type="button" aria-label="Flip print horizontally" title="Flip horizontal" aria-pressed="false">⇆ Flip</button><button id="fv2" class="btn sm" type="button" aria-label="Flip print vertically" title="Flip vertical" aria-pressed="false">⇅ Flip</button></div>
+  <div id="pbtns" class="pbtns" hidden><button id="rot2" class="btn sm" type="button" aria-label="Rotate print 90 degrees clockwise" title="Rotate 90° clockwise (Shift: anticlockwise)">↻ 0°</button><button id="fh2" class="btn sm" type="button" aria-label="Flip print horizontally" title="Flip horizontal" aria-pressed="false">⇆ Flip</button><button id="fv2" class="btn sm" type="button" aria-label="Flip print vertically" title="Flip vertical" aria-pressed="false">⇅ Flip</button></div>
   <div class="box" id="obox">
     <div class="empty" id="oEmpty">The slit-scan image builds here.</div>
     <div id="pz" hidden>Paused</div>
@@ -2544,10 +2551,41 @@ pv.addEventListener('pointermove',e=>{if(pv._d)dragTo(e)});
 ['pointerup','pointercancel'].forEach(n=>pv.addEventListener(n,()=>{pv._d=false;pv.classList.remove('drag')}));
 function fmtT(s){if(vid.duration<60)return s.toFixed(2);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(2).padStart(5,'0')}
 function updTm(t){if(vid.duration){$('tm').textContent=fmtT(t);$('tot').textContent=fmtT(vid.duration)}}
+/* no scroll bar when only a few blank pixels overflow */
+if(window.ResizeObserver){const l=$('left'),ro=new ResizeObserver(()=>l.classList.toggle('snug',l.scrollHeight-l.clientHeight<=6));[l,$('pvw'),$('obox')].forEach(e=>ro.observe(e))}
 $('scrub').oninput=e=>{if(vid.duration){const t=e.target.value/1000*vid.duration;vid.currentTime=t;updTm(t)}};
 vid.addEventListener('timeupdate',()=>{if(st.mode==='file'&&vid.duration){updTm(vid.currentTime);if(document.activeElement!==$('scrub'))$('scrub').value=vid.currentTime/vid.duration*1000}});
 vid.addEventListener('loadedmetadata',()=>updTm(0));
-$('len').oninput=e=>{$('lenV').textContent=e.target.value+' px';st.lenSet=true};
+/* Dragging still moves in steps of 20. Typing and the frame buttons can set any whole number */
+let lenDrag=false;
+$('len').addEventListener('pointerdown',()=>{lenDrag=true});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{lenDrag=false}));
+$('len').oninput=e=>{if(lenDrag)e.target.value=Math.max(100,Math.round(e.target.value/20)*20);$('lenV').textContent=e.target.value+' px';st.lenSet=true};
+$('len').addEventListener('keydown',e=>{
+  const d={ArrowLeft:-20,ArrowDown:-20,ArrowRight:20,ArrowUp:20,PageDown:-200,PageUp:200}[e.key];if(!d)return;
+  e.preventDefault();typeLen(+$('len').value+d);
+});
+function putLen(n){const L=$('len');L.value=Math.max(100,Math.min(+L.max,Math.round(n)));$('lenV').textContent=L.value+' px';updEst()}
+/* a length the user chose: tell everything that listens to the slider */
+function typeLen(n){putLen(n);['input','change'].forEach(t=>$('len').dispatchEvent(new Event(t,{bubbles:true})))}
+function rngFrames(){if(!st.fps||!st.ready)return 0;const [a,b]=rng();return Math.round(st.fps*(b-a))}
+function lenSync(){
+  const F=st.mode==='file'?rngFrames():0,max=+$('len').max;$('lenX').hidden=!F;if(!F)return;
+  document.querySelectorAll('#lenX button').forEach(b=>{const n=F*b.dataset.x,over=n>max;b.disabled=over;b.title=over?n+' px is longer than the longest print ('+max+' px)':'Image length '+Math.max(100,n)+' px'+(b.dataset.x==='1'?', one line per video frame':'')});
+}
+document.querySelectorAll('#lenX button').forEach(b=>{b.onclick=()=>{const F=rngFrames();if(F)typeLen(F*b.dataset.x)}});
+/* click the figure to type an exact length */
+{const v=$('lenV');v.tabIndex=0;v.setAttribute('role','button');v.title='Click to type an exact length';
+const edit=()=>{
+  if(v.hidden)return;
+  const i=document.createElement('input');i.type='number';i.id='lenN';i.className='lenn';i.min=20;i.max=$('len').max;i.step=1;i.value=$('len').value;i.setAttribute('aria-label','Image length in pixels');
+  let over=false;const end=(keep,back)=>{if(over)return;over=true;const n=Math.round(+i.value);i.remove();v.hidden=false;if(keep&&n>0&&n!==+$('len').value)typeLen(n);if(back)v.focus()};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true,true)}else if(e.key==='Escape'){e.preventDefault();end(false,true)}};
+  i.onblur=()=>end(true,false);
+  v.hidden=true;v.after(i);i.focus();i.select();
+};
+v.addEventListener('click',e=>{e.preventDefault();edit()});
+v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edit()}});}
 $('spd').oninput=e=>$('spdV').textContent=e.target.value+' px/frame';
 
 function fmtLen(s){const t=Math.round(s);return s<60?(+s.toFixed(1))+'s':Math.floor(t/60)+'m '+(t%60)+'s'}
@@ -2561,7 +2599,7 @@ function fullSync(){
 }
 function lenCap(){const L=$('len');L.max=$('full').checked?9000:3000;$('lenV').textContent=L.value+' px'}
 $('full').addEventListener('change',()=>{lenCap();rangeLen();fullSync();updEst()});
-function setLen(n){const L=$('len'),v=Math.max(20,Math.min(+L.max,Math.round(n/20)*20));L.value=v;$('lenV').textContent=v+' px';updEst()}
+function setLen(n){const L=$('len'),v=Math.max(100,Math.min(+L.max,Math.round(n/20)*20));L.value=v;$('lenV').textContent=v+' px';updEst()}
 function showInfo(fps,frames){
   const b=$('info');b.hidden=false;
   b.textContent=vid.videoWidth+' × '+vid.videoHeight+(fps?' @ '+fps:'')+', '+fmtLen(vid.duration)+(frames?' ('+frames+')':'');
@@ -2614,7 +2652,8 @@ function loadVid(f,h,skip){
   vid.src=URL.createObjectURL(f);st.ready=false;setMsg('Loading video…');
   vid.onloadedmetadata=()=>{st.orient='h';$('desc').value='';setPos(50);$('spd').value=1;$('spdV').textContent='1 px/frame';st.ready=true;showPreview(true);vid.currentTime=0;st.lenSet=false;st.t0=0;st.t1=null;st.fps=null;vsRestore(f);updRng();updEst();probeVideo(f);
     setMsg(`Video loaded: ${vid.videoWidth}×${vid.videoHeight}, ${vid.duration.toFixed(1)} s. Set the slit, then render.`);syncUI()};
-  vid.onerror=()=>setMsg('This browser can’t play that video file. Try an MP4 (H.264) or WebM.',true);
+  /* a file that will not open: clear the previous video away so Render cannot be pressed */
+  vid.onerror=()=>{const opening=!st.ready;setMsg('This browser can’t play that video file. Try an MP4 (H.264) or WebM.',true);if(opening){showPreview(false);syncUI()}};
 }
 
 function seek(t){return new Promise(r=>{let to;const h=()=>{clearTimeout(to);vid.removeEventListener('seeked',h);r()};vid.addEventListener('seeked',h);to=setTimeout(h,3000);vid.currentTime=t})}
@@ -2781,8 +2820,7 @@ async function renderDecode(){
           prevS=cur;
         }
         const n=i-a0+1;
-        if(V)octx.drawImage(f,band(sx,vw),0,swd(),vh,a0*swd(),0,n*swd(),cross);
-        else octx.drawImage(f,0,band(sy,vh),vw,swd(),0,a0*swd(),cross,n*swd());
+        putStrip(f,V,a0*swd(),n*swd(),V?band(sx,vw):band(sy,vh),vw,vh,cross,swd());
         last=i;
       }
       f.close();
@@ -2816,30 +2854,33 @@ async function renderPlay(){
   const wd=setInterval(()=>{if(Date.now()-tick>1500&&!st.stop){stalled=true;vid.pause();resolveFn()}},300);
   await new Promise(res=>{
     resolveFn=res;
+    /* playing starts a frame or so late, so take the opening frame while still paused on it */
+    if(rng()[0]===0){if(V)octx.drawImage(vid,band(sx,vw),0,swd(),vh,0,0,swd(),cross);else octx.drawImage(vid,0,band(sy,vh),vw,swd(),0,0,cross,swd());last=0}
+    let over=false;resolveFn=()=>{over=true;res()};
     const onFrame=(now,meta)=>{
+      if(over)return;
       tick=Date.now();
-      if(st.stop){vid.pause();res();return}
+      if(st.stop){vid.pause();resolveFn();return}
       const [ra,rb]=rng(),i=Math.max(0,Math.min(N-1,rowOf(meta.mediaTime-ra,rb-ra,N)));
       if(i>last){
         const from=Math.max(0,last+1),n=i-from+1;
-        if(V)octx.drawImage(vid,band(sx,vw),0,swd(),vh,from*swd(),0,n*swd(),cross);
-        else octx.drawImage(vid,0,band(sy,vh),vw,swd(),0,from*swd(),cross,n*swd());
+        putStrip(vid,V,from*swd(),n*swd(),V?band(sx,vw):band(sy,vh),vw,vh,cross,swd());
         last=i;prog(i/N);setMsg(`Rendering ${i} of ${N}…`);
       }
-      if(vid.ended||last>=N-1){vid.pause();res();return}
+      if(vid.ended||last>=N-1){vid.pause();resolveFn();return}
       vid.requestVideoFrameCallback(onFrame);
     };
-    vid.onended=()=>res();
-    vid.playbackRate=(+$('q').value)||4;
+    vid.onended=()=>resolveFn();
+    vid.playbackRate=playRate();
     vid.requestVideoFrameCallback(onFrame);
-    vid.play().catch(()=>{setMsg('The browser blocked playback. Try Exact frames instead.',true);res()});
+    vid.play().catch(()=>{setMsg('The browser blocked playback. Try Exact frames instead.',true);resolveFn()});
   });
   clearInterval(wd);vid.onended=null;vid.playbackRate=1;
   if(stalled&&!st.stop&&last<N-1){
     setMsg('Fast mode stalled in this browser. Switching to exact frames…');
     for(let i=Math.max(0,last+1);i<N;i++){
       if(st.stop)break;
-      await seek(Math.min(dur-.001,rng()[0]+i/(N-1)*(rng()[1]-rng()[0])));
+      await seek(Math.min(dur-.001,rng()[0]+i/Math.max(1,N-1)*(rng()[1]-rng()[0])));
       if(V)octx.drawImage(vid,band(sx,vw),0,swd(),vh,i*swd(),0,swd(),cross);
       else octx.drawImage(vid,0,band(sy,vh),vw,swd(),0,i*swd(),cross,swd());
       last=i;
@@ -2859,7 +2900,7 @@ async function renderSeek(){
   const dur=vid.duration;
   for(let i=0;i<N;i++){
     if(st.stop){setMsg(`Stopped at ${i} of ${N}.`);break}
-    await seek(Math.min(dur-.001,rng()[0]+i/(N-1)*(rng()[1]-rng()[0])));
+    await seek(Math.min(dur-.001,rng()[0]+i/Math.max(1,N-1)*(rng()[1]-rng()[0])));
     if(V)octx.drawImage(vid,band(Math.min(vw-1,Math.floor(p*vw)),vw),0,swd(),vh,i*swd(),0,swd(),cross);
     else octx.drawImage(vid,0,band(Math.min(vh-1,Math.floor(p*vh)),vh),vw,swd(),0,i*swd(),cross,swd());
     if(i%8===0){prog(i/N);setMsg(`Rendering ${i} of ${N}…`)}
@@ -2941,8 +2982,7 @@ async function startCam(){
     }
     if(!st.paused){
       const sw=swpOn(),p=sw?Math.max(0,Math.min(1,swpFwd()?(cur+.5)/L:1-(cur+.5)/L)):$('pos').value/100,vw2=vid.videoWidth,vh2=vid.videoHeight,n=Math.min(step,L-cur);if(sw)sweepSlit(p);
-      if(V)octx.drawImage(vid,band(Math.min(vw2-1,Math.floor(p*vw2)),vw2),0,Math.min(swd(),vw2),vh2,cur,0,n,cross);
-      else octx.drawImage(vid,0,band(Math.min(vh2-1,Math.floor(p*vh2)),vh2),vw2,Math.min(swd(),vh2),0,cur,cross,n);
+      putStrip(vid,V,cur,n,V?band(Math.min(vw2-1,Math.floor(p*vw2)),vw2):band(Math.min(vh2-1,Math.floor(p*vh2)),vh2),vw2,vh2,cross,Math.min(swd(),V?vw2:vh2));
       cur+=n;
       if(cur>=L){
         addGallery(out);
@@ -3116,9 +3156,10 @@ async function playFrames(cb){
   let tick=Date.now(),stalled=false;
   await new Promise(res=>{
     const wd=setInterval(()=>{if(Date.now()-tick>3000){stalled=true;fin()}},500);
-    const fin=()=>{clearInterval(wd);vid.pause();res()};
-    const f=(n,m)=>{tick=Date.now();if(st.stop||vid.ended||m.mediaTime>rng()[1]){fin();return}cb(vid,m.mediaTime);vid.requestVideoFrameCallback(f)};
-    st.dpath='playback';vid.onended=fin;vid.playbackRate=4;vid.requestVideoFrameCallback(f);vid.play().catch(fin);
+    let over=false;
+    const fin=()=>{over=true;clearInterval(wd);vid.pause();res()};
+    const f=(n,m)=>{if(over)return;tick=Date.now();if(st.stop||vid.ended||m.mediaTime>rng()[1]){fin();return}cb(vid,m.mediaTime);vid.requestVideoFrameCallback(f)};
+    st.dpath='playback';if(rng()[0]===0)cb(vid,0);vid.onended=fin;vid.playbackRate=playRate();vid.requestVideoFrameCallback(f);vid.play().catch(fin);
   });
   vid.onended=null;vid.playbackRate=1;
   return !stalled;
@@ -3378,6 +3419,15 @@ async function recoverMp4(zip,names,fps,mw,mh,onp){
   }
   if(err||st.stop){try{enc.close()}catch(e){}return null}
   try{await enc.flush();mux.finalize();return new Blob([mux.target.buffer],{type:'video/mp4'})}catch(e){try{enc.close()}catch(e2){}return null}
+}
+/* Files that can't be decoded directly are read by playing them. Any faster than about 30 frames a second and frames get missed */
+function playRate(){return Math.max(.0625,Math.min(1,30/(st.fps||30)))}
+/* Take one strip from the frame at its own size, then copy it as often as needed. Stretching it instead lets the neighbouring line bleed into the repeats */
+const stc=document.createElement('canvas'),stx=stc.getContext('2d');
+function putStrip(src,V,at,lines,pos,W,H,cross,s){
+  const tw=V?s:cross,th=V?cross:s;if(stc.width!==tw||stc.height!==th){stc.width=tw;stc.height=th}
+  stx.imageSmoothingQuality='high';stx.drawImage(src,V?pos:0,V?0:pos,V?s:W,V?H:s,0,0,tw,th);
+  for(let k=0;k<lines;k+=s){const m=Math.min(s,lines-k);if(V)octx.drawImage(stc,0,0,m,cross,at+k,0,m,cross);else octx.drawImage(stc,0,0,cross,m,0,at+k,cross,m)}
 }
 function swd(){return (st.mode==='file'&&$('smooth').checked)?1:(+$('sw').value||1)}
 function setFmt(v){$('bfmt').value=v;document.querySelectorAll('#bfB button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
@@ -3777,6 +3827,28 @@ if(window.matchMedia&&matchMedia('(pointer:coarse)').matches){
   mv.addEventListener('webkitendfullscreen',back);
 }
 
+/* ---- Drop a video anywhere on the page ---- */
+{const veil=document.createElement('div');veil.id='dropv';veil.hidden=true;veil.innerHTML='<div>Drop video to open</div>';document.body.appendChild(veil);
+let off=0;const files=e=>!!e.dataTransfer&&[...e.dataTransfer.types].includes('Files'),hide=()=>{clearTimeout(off);veil.hidden=true};
+const over=e=>{if(!files(e))return;e.preventDefault();const no=st.busy||lb.on;e.dataTransfer.dropEffect=no?'none':'copy';veil.hidden=no;clearTimeout(off);off=setTimeout(hide,200)};
+addEventListener('dragenter',over);addEventListener('dragover',over);
+addEventListener('drop',async e=>{
+  if(!files(e))return;e.preventDefault();hide();
+  if(lb.on)return;
+  if(st.busy){setMsg('Stop the current job before opening another video.',true);return}
+  const list=[...e.dataTransfer.files],i=list.findIndex(f=>/^video\//.test(f.type)||/\.(mp4|m4v|mov|webm|mkv)$/i.test(f.name));
+  if(i<0){setMsg('That is not a video file. Try an MP4, MOV or WebM.',true);return}
+  /* ask for the file handle now: it is only offered while the drop is happening */
+  const it=[...e.dataTransfer.items].filter(x=>x.kind==='file')[i];let hp=null;
+  try{if(it&&it.getAsFileSystemHandle)hp=it.getAsFileSystemHandle().catch(()=>null)}catch(x){}
+  const h=hp?await hp:null;
+  if(st.mode==='cam')await $('mFile').onclick();
+  loadVid(list[i],h,false);
+})}
+
+/* tell mouse and trackpad users about dropping; it gives way to the file name once a video is chosen */
+if(matchMedia('(any-pointer:fine)').matches&&$('fname').textContent==='No file chosen')$('fname').textContent='or drag one in';
+
 try{history.scrollRestoration='manual'}catch(e){}
 {const top=()=>{scrollTo(0,0);const L=$('left');if(L)L.scrollTop=0};top();addEventListener('load',()=>{top();setTimeout(top,150)});addEventListener('pageshow',top)}
 let actx=null;
@@ -3972,7 +4044,7 @@ function renderGallery(){
       if(gd.classList.contains('arm')){galDel(it);return}
       gd.classList.add('arm');gd.append(' Delete?');setTimeout(()=>{if(gd.isConnected){gd.classList.remove('arm');gd.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'}},3000);
     };
-    gi.append(mk('\u21c6','Flip left to right',()=>galXform(it,'fh')),mk('\u21c5','Flip upside down',()=>galXform(it,'fv')),mk('\u21bb','Rotate 90\u00b0 clockwise',()=>galXform(it,'rot')));
+    gi.append(mk('\u21c6','Flip left to right',()=>galXform(it,'fh')),mk('\u21c5','Flip upside down',()=>galXform(it,'fv')),mk('\u21bb','Rotate 90\u00b0 clockwise (Shift: anticlockwise)',e=>galXform(it,e.shiftKey?'ccw':'rot')));
     const ov=document.createElement('div');ov.className='gov';ov.append(...gi.children);gi.append(gd);
     {const gm=document.createElement('button');gm.className='btn gmore';gm.type='button';gm.textContent='\u22ef';gm.title='Flip and rotate';gm.setAttribute('aria-label','Flip and rotate print '+it.n);gm.onclick=()=>c.classList.toggle('open');ov.prepend(gm)}
     row.append(cap,gi);
@@ -3986,7 +4058,7 @@ function galXform(it,kind){it.xq=(it.xq||Promise.resolve()).then(()=>galXform1(i
 async function galXform1(it,kind){
   if(!it.blob)return;
   const bm=await createImageBitmap(it.blob),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);bm.close();
-  const r=kind==='rot'?rotCanvas(c,90):flipCanvas(c,kind==='fh',kind==='fv');
+  const r=kind==='rot'?rotCanvas(c,90):kind==='ccw'?rotCanvas(c,270):flipCanvas(c,kind==='fh',kind==='fv');
   const b=await cvBlobW(r,'image/png');if(!b)return;
   if(it.url)URL.revokeObjectURL(it.url);it.blob=b;it.url=URL.createObjectURL(b);it.w=r.width;it.h=r.height;renderGallery();
 }
@@ -4050,9 +4122,12 @@ document.addEventListener('keydown',e=>{
   const sp=e.key===' ';if(e.key.toLowerCase()!=='p'&&!sp)return;
   const t=e.target,tag=t&&t.tagName;
   if(tag==='SELECT'||tag==='TEXTAREA'||(tag==='INPUT'&&t.type!=='range'&&t.type!=='checkbox'))return;
-  if(sp&&(tag==='BUTTON'||tag==='A'||tag==='SUMMARY'||tag==='INPUT'&&t.type!=='range'||(t&&t.isContentEditable)))return;
-  if(st.mode==='cam'&&st.busy){e.preventDefault();togglePause()}
+  /* after pressing Start, focus stays on that button: Space must pause the scan there, not press Stop */
+  if(sp&&t!==$('go')&&(tag==='BUTTON'||tag==='A'||tag==='SUMMARY'||tag==='INPUT'&&t.type!=='range'||(t&&t.isContentEditable)))return;
+  if(st.mode==='cam'&&st.busy){e.preventDefault();if(!e.repeat)togglePause()}
 });
+/* Firefox presses a button when Space is released, so stop that too */
+document.addEventListener('keyup',e=>{if(e.key===' '&&e.target===$('go')&&st.mode==='cam'&&st.busy)e.preventDefault()});
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const c=e.code;if(c!=='BracketLeft'&&c!=='BracketRight')return;
@@ -4081,7 +4156,7 @@ const lb={on:false,list:[],idx:0,mode:'single',A:null,B:null,s:1,nx:.5,ny:.5,fit
    +'<span class="lbg lbs lbpn"><button class="btn" id="lbprev" type="button" title="Previous print (\u2190)">\u2039 Prev</button><button class="btn" id="lbnext" type="button" title="Next print (\u2192)">Next \u203a</button></span>'
    +'<span class="lbg lbc2"><button class="btn" id="lbm1" type="button">Slider</button><button class="btn" id="lbm2" type="button">Side by side</button><button class="btn" id="lbzc" type="button" title="Toggle fit and zoom (1)">100%</button></span>'
    +'<button class="btn" id="lbzoom" type="button" title="Toggle fit and zoom (1)">100%</button>'
-   +'<span class="lbg lbs"><button class="btn" id="lbfh" type="button" title="Flip left to right">\u21c6</button><button class="btn" id="lbfv" type="button" title="Flip upside down">\u21c5</button><button class="btn" id="lbrot" type="button" title="Rotate 90\u00b0 clockwise">\u21bb</button><span class="lbg lbsv"><button class="btn" id="lbsj" type="button">Save JPEG</button><button class="btn" id="lbsp" type="button">Save PNG</button></span><button class="btn" id="lbdel" type="button" title="Delete this print from the gallery">Delete</button></span>'
+   +'<span class="lbg lbs"><button class="btn" id="lbfh" type="button" title="Flip left to right">\u21c6</button><button class="btn" id="lbfv" type="button" title="Flip upside down">\u21c5</button><button class="btn" id="lbrot" type="button" title="Rotate 90\u00b0 clockwise (Shift: anticlockwise)">\u21bb</button><span class="lbg lbsv"><button class="btn" id="lbsj" type="button">Save JPEG</button><button class="btn" id="lbsp" type="button">Save PNG</button></span><button class="btn" id="lbdel" type="button" title="Delete this print from the gallery">Delete</button></span>'
    +'<button class="btn" id="lbx" type="button" aria-label="Close viewer" title="Close (Esc)">\u2715</button></div>'
    +'<div id="lbstage"><div id="lbdiv" hidden><i>\u21c4</i></div><button class="lbedge l" id="lbpv2" type="button" aria-label="Previous print">\u2039</button><button class="lbedge r" id="lbnx2" type="button" aria-label="Next print">\u203a</button></div>'
    +'<div id="lbhint"><span id="lbmsg"></span><span class="lbhx"> Click to zoom \u00b7 drag to pan \u00b7 mouse wheel or pinch to zoom \u00b7 Esc to close</span></div>'
@@ -4201,7 +4276,7 @@ $('lbsdel').onclick=()=>{
 };
 $('lbm1').onclick=()=>{lb.mode='slider';lbBuild()};$('lbm2').onclick=()=>{lb.mode='side';lbBuild()};
 $('lbzoom').onclick=()=>{const k=lb.panes[0];if(lb.fit)lbZoomAt(k,k.w/2,k.h/2,lbTarget());else{lb.fit=true;lbApply()}};
-['lbfh:fh','lbfv:fv','lbrot:rot'].forEach(x=>{const [id,k]=x.split(':');$(id).onclick=()=>{const it=lb.A;galXform(it,k).then(()=>{if(k==='rot')lbRefresh();else{lbBuild()}})}});
+['lbfh:fh','lbfv:fv','lbrot:rot'].forEach(x=>{const [id,k]=x.split(':');$(id).onclick=e=>{const it=lb.A;galXform(it,k==='rot'&&e.shiftKey?'ccw':k).then(()=>{if(k==='rot')lbRefresh();else{lbBuild()}})}});
 $('lbsp').onclick=()=>galSave(lb.A,'png',lbMsg);$('lbsj').onclick=()=>galSave(lb.A,'jpg',lbMsg);
 $('lbdel').onclick=()=>{
   const b=$('lbdel');
@@ -4322,6 +4397,7 @@ $('galz').onclick=async()=>{
   });
 })();
 function updSum(){
+  lenSync();
   const set=(id,t)=>{const e=$(id).querySelector('.ps');if(e&&e.textContent!==t)e.textContent=t};
   const dot=' \u00b7 ';
   set('cbot',(st.orient==='h'?'Horizontal':'Vertical')+' slit'+dot+$('pos').value+'%'+dot+swd()+' px'+dot+'rotate '+st.rot+'\u00b0'+(st.fh?dot+'flip \u21c6':'')+(st.fv?dot+'flip \u21c5':''));
@@ -4511,7 +4587,7 @@ function vsSave(){
 function vsRestore(f){
   const r=vsAll()[vsKey(f)];if(!r)return;const d=vid.duration||0;
   st.t0=Math.max(0,Math.min(r.t0||0,d));st.t1=(r.t1==null||r.t1>d)?null:r.t1;
-  if(r.ls&&r.len){setLen(r.len);st.lenSet=true}
+  if(r.ls&&r.len){putLen(r.len);st.lenSet=true}
   try{vid.currentTime=Math.min(st.t0,Math.max(0,d-.05))}catch(e){}
 }
 $('reopen').onclick=async()=>{
